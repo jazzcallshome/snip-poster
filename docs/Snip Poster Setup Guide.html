@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snip Poster Setup Guide</title>
+<style>
+  @page { size: Letter; margin: 0.7in 0.75in; }
+  body { font: 11pt/1.5 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1d1f; max-width: 7in; margin: 0 auto; }
+  h1 { font-size: 24pt; margin: 0 0 2pt; }
+  .sub { color: #6e6e73; margin: 0 0 18pt; }
+  h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-top: 8pt; border-top: 1px solid #e5e5ea; break-after: avoid; }
+  h2 .n { display: inline-block; min-width: 22pt; color: #d63c8f; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  ol, ul { padding-left: 20pt; margin: 4pt 0 8pt; }
+  li { margin: 3pt 0; }
+  code, .k { font: 10pt Menlo, monospace; background: #f2f2f7; padding: 1pt 4pt; border-radius: 3pt; }
+  b.ui { font-weight: 600; }
+  .box { border-radius: 6pt; padding: 8pt 11pt; margin: 10pt 0; break-inside: avoid; }
+  .tip { background: #f0f7ff; border-left: 3pt solid #0a84ff; }
+  .warn { background: #fff6e6; border-left: 3pt solid #ff9f0a; }
+  .box p { margin: 2pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 10pt; }
+  td, th { border: 1px solid #e5e5ea; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f5f5f7; }
+  .toc { columns: 2; font-size: 10.5pt; margin: 0 0 6pt; }
+  .toc li { margin: 1pt 0; }
+</style>
+</head>
+<body>
+
+<h1>Snip Poster</h1>
+<p class="sub">Setup guide · automatic TikTok drafts from a folder of videos on your computer</p>
+
+<p><b>What it does.</b> Snip Poster watches the folders of videos you choose. Several times a day, at random times you set a range for,
+it uploads the next video to your <b>TikTok drafts</b>. It can post to several TikTok accounts, each fed from its own folders.
+When a draft arrives, your phone gets a notification with a ready-made caption (lyric line, song title and hashtags). You open the draft in TikTok, paste the caption and post.
+TikTok doesn't let personal apps post publicly by themselves, so you always press Post.</p>
+
+<div class="box tip"><p><b>Snip Poster works alongside <a href="https://jazzcallshome.ca/product/jazzs-lyric-snips-pro/">Jazz's Lyric Snips Pro</a>.</b> It posts the lyric videos Lyric Snips Pro makes, and uses it for lyric-line captions and to tell which part of a song each video used. Get Lyric Snips Pro first.</p></div>
+<p><b>You'll need:</b> <a href="https://jazzcallshome.ca/product/jazzs-lyric-snips-pro/">Jazz's Lyric Snips Pro</a>, a Mac (macOS 13 or later, Apple silicon or Intel), a Windows 10/11 PC or a 64-bit Linux computer, your TikTok login(s), an email address, a free GitHub account, and your phone.
+Plan on about an hour, most of it waiting on TikTok.</p>
+
+<ol class="toc">
+  <li>Install the app</li>
+  <li>A small website (GitHub Pages)</li>
+  <li>Your TikTok developer app</li>
+  <li>Sandbox: add your TikTok accounts</li>
+  <li>Connect Snip Poster to TikTok</li>
+  <li>Folders and captions</li>
+  <li>Phone notifications (ntfy)</li>
+  <li>Day to day</li>
+  <li>What we learned about reach</li>
+  <li>If something goes wrong</li>
+</ol>
+
+<h2><span class="n">1</span>Install the app</h2>
+<ol>
+  <li>Download the installer for your computer from the <a href="https://github.com/jazzcallshome/snip-poster/releases/latest">Releases page</a>:
+    <table><tr><th>Your computer</th><th>Download</th></tr>
+    <tr><td>Mac with Apple silicon (M1 and later)</td><td><code>SnipPoster-Mac-Apple-Silicon.dmg</code></td></tr>
+    <tr><td>Mac with an Intel chip</td><td><code>SnipPoster-Mac-Intel.dmg</code></td></tr>
+    <tr><td>Windows 10 or 11</td><td><code>SnipPoster-Windows-Setup.exe</code> (or the Portable .zip)</td></tr>
+    <tr><td>Linux</td><td><code>SnipPoster-Linux.AppImage</code> (or the .tar.gz)</td></tr></table>
+    Not sure which Mac you have? Apple menu → About This Mac: “Chip Apple M…” means Apple silicon, “Processor Intel” means Intel.
+    Also download the <a href="https://github.com/jazzcallshome/snip-poster/tree/main/docs/website-for-tiktok">website-for-tiktok</a> files (five files); you'll need them in step 2.</li>
+  <li><b>Mac:</b> open the .dmg and drag <b>Jazz's Snip Poster</b> onto <b>Applications</b>, then open it from Applications. The first time, macOS blocks it, because it isn't from the App Store:
+    <ul>
+      <li><b>macOS 15 or later:</b> click <b class="ui">Done</b>, then go to <b class="ui">System Settings → Privacy &amp; Security</b>,
+          scroll to <i>“Snip Poster” was blocked</i> and click <b class="ui">Open Anyway</b>. Enter your Mac password if asked.</li>
+      <li><b>macOS 13–14:</b> right-click (Control-click) the app, choose <b class="ui">Open</b>, then <b class="ui">Open</b> again.</li>
+    </ul>
+    You only do this once.</li>
+  <li>Allow it to send notifications and, later, to access the folder your videos are in.</li>
+</ol>
+<ul>
+  <li><b>Windows:</b> run <code>SnipPoster-Windows-Setup.exe</code>. If Windows says it protected your PC, click <b class="ui">More info</b> → <b class="ui">Run anyway</b>. Tick <i>Start Snip Poster when I sign in</i> so it keeps posting.</li>
+  <li><b>Linux:</b> make the AppImage executable (right-click → Properties → Allow executing, or <code>chmod +x SnipPoster-Linux.AppImage</code>) and open it. The dashboard opens in your web browser.</li>
+</ul>
+<p><b>Mac:</b> the app lives in the menu bar (the scissors icon) and starts at login. Closing the window doesn't stop it; use the scissors menu to open it again or quit.
+<b>Windows:</b> Snip Poster posts while its window is open; minimise it rather than closing it.
+<b>Linux:</b> it keeps running in the background after you close the browser tab; open it again to see the dashboard.
+<b>It only posts while your computer is awake and Snip Poster is running.</b></p>
+
+<h2><span class="n">2</span>A small website (GitHub Pages, free, ~10 min)</h2>
+<p>TikTok requires every developer app, even a private one, to have a website with Terms and Privacy pages that you prove you own.
+The pages are already written: they're in the <a href="https://github.com/jazzcallshome/snip-poster/tree/main/docs/website-for-tiktok">website-for-tiktok</a> folder of this project.</p>
+<ol>
+  <li>Sign up at <b>github.com</b> if you don't have an account. Note your username.</li>
+  <li>Click <b class="ui">+</b> (top right) → <b class="ui">New repository</b>. Name it exactly <code>YOURUSERNAME.github.io</code>, leave it <b>Public</b>, and click <b class="ui">Create repository</b>.</li>
+  <li>On the new repository page click <b class="ui">uploading an existing file</b>, drag in all five files from <b>website-for-tiktok</b>, and click <b class="ui">Commit changes</b>.</li>
+  <li>After a minute open <code>https://YOURUSERNAME.github.io</code>. You should see the Snip Poster page.
+      If not: repository <b class="ui">Settings → Pages</b>, Source <b>Deploy from a branch</b>, branch <b>main</b>, <b class="ui">Save</b>, and wait a minute.</li>
+</ol>
+<p>Your three addresses:</p>
+<table>
+  <tr><td>Website</td><td><code>https://YOURUSERNAME.github.io/</code></td></tr>
+  <tr><td>Terms of Service</td><td><code>https://YOURUSERNAME.github.io/terms.html</code></td></tr>
+  <tr><td>Privacy Policy</td><td><code>https://YOURUSERNAME.github.io/privacy.html</code></td></tr>
+</table>
+
+<h2><span class="n">3</span>Your TikTok developer app (~20 min, plus waiting)</h2>
+<p>You make your own developer app. It's free and takes no review, because it stays in TikTok's <b>sandbox</b>, which works for your own accounts only.
+Button names on TikTok's site change now and then, so they may not match exactly.</p>
+<ol>
+  <li>Go to <b>developers.tiktok.com</b> and log in (or sign up with your email).</li>
+  <li>Click your <b>profile icon → Manage apps → Connect an app</b>. Choose your individual account as the owner → <b class="ui">Confirm</b>.</li>
+  <li>Fill in <b>App details</b>:
+    <ul>
+      <li><b>App icon:</b> <code>icon.png</code> from the website-for-tiktok files.</li>
+      <li><b>App name:</b> anything without the word “TikTok”. See the tip below.</li>
+      <li><b>Category:</b> Entertainment (or the closest match).</li>
+      <li><b>Description:</b> <i>Uploads my own videos from my computer to my TikTok drafts.</i></li>
+      <li><b>Terms of Service URL</b> and <b>Privacy Policy URL:</b> from step 2.</li>
+      <li><b>Platforms:</b> tick <b>Desktop</b> and enter your website address.</li>
+    </ul></li>
+  <li>Prove you own the website: <b class="ui">URL properties</b> (top of the app page) → <b class="ui">Verify properties</b> → <b>URL prefix</b> → enter <code>https://YOURUSERNAME.github.io/</code>.
+      Download the signature file it gives you, upload it to your GitHub repository the same way as in step 2, wait a minute, then click <b class="ui">Verify</b>.</li>
+  <li>Switch the toggle next to the app name from <b>Production</b> to <b>Sandbox</b> → <b class="ui">Create Sandbox</b>. Give it a name, choose to copy the production setup, and <b class="ui">Confirm</b>.
+      If URL properties shows as unverified in the sandbox, repeat step 4 there.</li>
+  <li>In the sandbox, under <b>Products</b>, click <b class="ui">Add products</b> and add:
+    <ul>
+      <li><b>Login Kit:</b> under Desktop, set the <b>Redirect URI</b> to exactly <code>http://localhost:8765/tiktok/callback/</code> (with the slash at the end; the Snip Poster window has a Copy button for it).</li>
+      <li><b>Content Posting API:</b> leave <b>Direct Post</b> switched <b>off</b>. Apps that haven't been through TikTok's review can only direct-post to private accounts, so drafts are the way.</li>
+      <li><b>Display API:</b> lets the Insights tab read your posts' view counts.</li>
+    </ul></li>
+  <li>Under <b>Scopes</b>, make sure these three are added: <code>user.info.basic</code>, <code>video.upload</code>, <code>video.list</code>.</li>
+  <li>Click <b class="ui">Apply changes</b>.</li>
+  <li>With the toggle still on <b>Sandbox</b>, find the <b>Client key</b> and <b>Client secret</b>. You'll paste them into Snip Poster in step 5.</li>
+</ol>
+<div class="box tip"><p><b>Tip: the app name becomes a hashtag.</b> TikTok may tag drafts made by your app with its name
+(for the author's app, a <code>#snipposter</code> tag kept showing up). Pick a name you wouldn't mind seeing, and delete that tag from the caption before you post.
+Videos that went out with it seemed to get fewer views.</p></div>
+<div class="box warn"><p><b>Keep the Client secret private.</b> Paste it only into the Snip Poster window. Don't send it in messages or email.
+If it ever leaks, reset it on the developer site and paste the new one in.</p></div>
+
+<h2><span class="n">4</span>Sandbox: add your TikTok accounts</h2>
+<p>A sandbox app only works for accounts listed as its <b>target users</b>. Add every TikTok account you want Snip Poster to post to:</p>
+<ol>
+  <li>On the developer site, open your app with the toggle on <b>Sandbox</b> → <b class="ui">Sandbox settings</b> → <b class="ui">Target users</b> → <b class="ui">Add account</b>.</li>
+  <li>Log in with the TikTok account to add and approve it. Repeat for each account.</li>
+  <li>It can take <b>up to an hour</b> for an account to start working. If it doesn't show up, add it again.</li>
+</ol>
+<p>You can add more accounts any time later the same way, then link them in Snip Poster (step 5, “Add another account”).</p>
+
+<h2><span class="n">5</span>Connect Snip Poster to TikTok (~5 min)</h2>
+<ol>
+  <li>Open Snip Poster. Under <b>TikTok connection</b>, paste the <b>Client key</b> and <b>Client secret</b> and click <b class="ui">Save keys</b>.</li>
+  <li>In your <b>default web browser</b>, go to <b>tiktok.com</b> and make sure you're signed in to the account you want to connect.
+      The sign-in page opens in that browser and uses whatever account is signed in there.</li>
+  <li>Click <b class="ui">Connect TikTok account</b>, then approve. You come back to the window showing <b>Connected</b>.</li>
+  <li><b>More accounts:</b> on tiktok.com, switch to the next account, then click <b class="ui">+ Add another account</b> in Snip Poster. Repeat for each one.</li>
+  <li><b>Test it:</b> once a folder is added (step 6), click <b class="ui">Post newest now</b>. In a minute or two the video shows <b>In TikTok drafts</b>,
+      and the TikTok app on your phone shows it in <b>Inbox → System notifications</b>. (If your TikTok app is out of date, the draft may not show up there. Update it.)</li>
+</ol>
+
+<h2><span class="n">6</span>Folders and captions</h2>
+<h3>Folders to post from</h3>
+<ul>
+  <li>Click <b class="ui">Choose folder…</b> and pick the folder you save finished videos to. Add as many folders as you like.</li>
+  <li>With two or more accounts, tick which account(s) each folder sends to. Give each account its own folder:
+      posting the same video to two accounts gets the second copy almost no views, and Snip Poster refuses to do it (it marks the copy <b>Already on …</b>).</li>
+  <li>New videos dropped into a folder are queued automatically. Once a video is posted, it moves into a <b>Posted</b> folder beside it.</li>
+</ul>
+<h3>Settings</h3>
+<ul>
+  <li><b>Artist:</b> your artist name, used in captions. It starts blank.</li>
+  <li><b>Hashtag pool:</b> replace the starter tags with your own, about 10–15. Each post gets a few at random,
+      and once there's data it leans toward the ones that get more views.</li>
+  <li><b>Caption template:</b> <code>{lyric}</code> is a lyric line, <code>{title}</code> the song, <code>{artist}</code> your name, and <code>{hashtags}</code> the picked tags.
+      Lyric lines come from <b>Lyric Snips Pro</b> if it's installed on this computer. Without it, the song title from the file name is used.</li>
+  <li><b>Posts per day</b> and <b>Post between:</b> how many posts a day and in which hours. Times are picked at random within that window.</li>
+</ul>
+
+<h2><span class="n">7</span>Phone notifications (ntfy, ~3 min)</h2>
+<p>TikTok's draft upload can't carry a caption, so Snip Poster sends the caption to your phone instead, through <b>ntfy</b>, a free notification app with no account needed.</p>
+<ol>
+  <li>In Snip Poster, under <b>Phone notifications</b>, click <b class="ui">Set up phone notifications</b>. It makes a random topic name, something like <code>snip-1a2b3c4d5e6f7a8b</code>.</li>
+  <li>Install <b>ntfy</b> on your phone (App Store or Google Play) and allow its notifications.</li>
+  <li>In ntfy, tap <b class="ui">+</b>, enter that exact topic name (Snip Poster has a Copy button), and subscribe. Leave the server as <code>ntfy.sh</code>.</li>
+  <li>Click <b class="ui">Send a test</b> in Snip Poster. It should arrive within seconds.</li>
+</ol>
+<p>From then on, each time a draft lands you get <i>“Ready to post on &lt;account&gt;: &lt;song&gt;”</i> right away, with the caption in the message:
+tap it, copy the caption, and paste it into the draft.</p>
+<div class="box warn"><p><b>The topic name is the only password.</b> Anyone who knows it can read your captions, so don't share it.
+If it gets out, use <b class="ui">New topic name</b> and subscribe to the new one.</p></div>
+<div class="box tip"><p><b>More than one Mac?</b> With <i>Share with my other Macs</i> on in Settings, every Mac signed in to the same iCloud uses the same topic automatically. You subscribe once. (Sharing uses iCloud Drive, so it only works between Macs.)</p></div>
+
+<h2><span class="n">8</span>Day to day</h2>
+<ul>
+  <li><b>Finish each draft within about a day.</b> Open the draft in TikTok, paste the caption, pick a cover if you like, and post.
+      Unposted drafts pile up, and TikTok may discard old ones.</li>
+  <li><b>Draft limit:</b> TikTok treats more than <b>5 unposted drafts in 24 hours</b> on one account as spam. Snip Poster stops at 4 per account and waits,
+      so posting your drafts keeps things moving.</li>
+  <li>The <b>Videos</b> list shows what's queued, sent and posted. <b class="ui">Skip</b> takes a video out of the queue; <b class="ui">Queue</b> puts it back.</li>
+  <li>The <b>Insights</b> tab shows which hours, songs and hashtags get the most views, per account. It needs about a week of posts to say anything useful.</li>
+  <li><b class="ui">Pause</b> stops posting until you resume. The app keeps running.</li>
+</ul>
+
+<h2><span class="n">9</span>What we learned about reach</h2>
+<p>A few things that consistently got videos shown to fewer people:</p>
+<ul>
+  <li><b>The same video on two accounts.</b> The second copy got about a fifth of the views. Snip Poster now blocks this.</li>
+  <li><b>Repeating the same song and lyric line over and over.</b> Views fell steadily as the same few songs kept coming back. Rotate songs and use new lines.</li>
+  <li><b>Restricted visuals.</b> Even a second of cigarettes or smoking, alcohol, syringes, guns, blood or nudity in the background footage can get a video
+      marked “unavailable to some audiences” (TikTok shows the reason under the video's analytics). Keep those out of your footage.</li>
+  <li><b>Lots of posts close together.</b> Posts made within a few minutes of each other did a bit worse. Leave the minimum gap at 30 minutes or more.</li>
+</ul>
+
+<h2><span class="n">10</span>If something goes wrong</h2>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>Connecting opens the wrong TikTok account</td><td>Sign in to the right account on tiktok.com in your default browser first, then connect again.</td></tr>
+  <tr><td>“Not a target user” or sign-in refused</td><td>Add the account as a sandbox target user (step 4) and wait up to an hour.</td></tr>
+  <tr><td>“Redirect URI” error</td><td>The Login Kit redirect URI must be exactly <code>http://localhost:8765/tiktok/callback/</code>, including the final slash, then <b>Apply changes</b>.</td></tr>
+  <tr><td>Draft never appears on the phone</td><td>Look in TikTok <b>Inbox → System notifications</b>, and update the TikTok app.</td></tr>
+  <tr><td>Videos held, “drafts full”</td><td>Post or delete the drafts waiting in TikTok. Snip Poster continues once there's room.</td></tr>
+  <tr><td>No phone notifications</td><td>Check the topic in ntfy matches the one in Snip Poster exactly, then <b>Send a test</b>.</td></tr>
+  <tr><td>Nothing posts</td><td>Your computer must be awake and Snip Poster running (on a Mac, the scissors icon in the menu bar; on Windows, its window open or minimised). Check <b>Pause</b> isn't on and the time window includes now.</td></tr>
+  <tr><td>Can't see the videos folder</td><td>Mac: System Settings → Privacy &amp; Security → Files and Folders → allow Snip Poster.</td></tr>
+  <tr><td>Caption isn't copied (Linux)</td><td>Install <code>wl-clipboard</code> (Wayland) or <code>xclip</code> (X11).</td></tr>
+</table>
+<p><b>To disconnect:</b> press <b>Remove</b> next to the account in Snip Poster, and in the TikTok app go to Settings → Security → Manage app permissions and remove your app.</p>
+
+<p class="sub" style="margin-top:22pt">Made with ♥ by Jazz Calls Home + Claude</p>
+</body>
+</html>

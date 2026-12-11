@@ -1,0 +1,24 @@
+# Only what's listed here goes to GitHub: settings, TikTok keys and logs never do.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/SETUP-TIKTOK.md
+!/LICENSE
+!/VERSION
+!/app.py
+!/parts.py
+!/tiktok.py
+!/locate_worker.py
+!/dashboard.html
+!/install.sh
+!/uninstall.sh
+!/assets/
+!/mac/
+!/desktop/
+!/docs/
+__pycache__/
+*.pyc
+.DS_Store
+*.spec
+/mac/build-friend.sh

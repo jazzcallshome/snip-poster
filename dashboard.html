@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazz's Snip Poster</title>
+<style>
+@font-face { font-family: "DotGothic16"; src: url("/assets/DotGothic16-Regular.ttf"); }
+:root {
+  --bg: #0c0c0d; --panel: #151517; --panel2: #1d1d20; --line: #2a2a2e; --ink: #f2f0f1; --muted: #96949b;
+  --pink: #ffb3d4; --yellow: #fff1a6; --neon: #39ff88;
+  --pink-soft: rgba(255,179,212,.10); --pink-mid: rgba(255,179,212,.16); --yellow-soft: rgba(255,241,166,.10); --neon-soft: rgba(57,255,136,.10);
+  --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff1a6' d='M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+::selection { background: var(--pink-mid); }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 14px 28px;
+  border-bottom: 1px solid var(--line); background: rgba(12,12,13,.92); backdrop-filter: blur(8px); -webkit-app-region: drag; }
+header button { -webkit-app-region: no-drag; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand .mark { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+.brand h1 { margin: 0; font: 26px/1 "DotGothic16", monospace; letter-spacing: 2px; white-space: nowrap; text-shadow: 0 0 10px rgba(255,179,212,.35); font-weight: normal; }
+.brand h1 .j { color: var(--yellow); text-shadow: 0 0 10px rgba(255,241,166,.4); }
+.brand h1 .p { color: var(--pink); }
+.brand .jch { height: 22px; width: auto; opacity: .95; }
+.tabs { display: flex; gap: 4px; padding: 3px; margin-left: 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.tabs button { border: 0; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--pink-soft); color: var(--pink); box-shadow: inset 0 0 0 1px rgba(255,179,212,.35); }
+.vtoggle { display: block; margin: 10px auto 0; }
+.head-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 28px 56px; }
+h2 { display: flex; align-items: center; gap: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+h2::before { content: ""; width: 13px; height: 13px; flex: none; background: var(--sparkle) center / contain no-repeat; opacity: .8; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+.pill.ok { color: var(--neon); }
+.pill.warn { color: var(--yellow); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .grid.two { grid-template-columns: 1.15fr 1fr; } }
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; justify-content: space-between;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(255,179,212,.09), transparent 55%), var(--panel); }
+.hero p { margin: 6px 0 0; color: var(--muted); }
+.hero p b { color: var(--ink); }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); padding: 9px 16px; white-space: nowrap; }
+button:hover { border-color: #46464c; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: linear-gradient(135deg, var(--pink), var(--yellow)); border: 0; color: #141414; font-weight: 700; }
+button.primary:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--neon); }
+button.big { font-size: 16px; padding: 13px 26px; border-radius: 12px; }
+button.small { padding: 6px 12px; font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+.stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.stat b { display: block; font: 26px/1.2 "DotGothic16", monospace; color: var(--yellow); font-weight: normal; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(255,241,166,.25); }
+.stat span { color: var(--muted); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-variant-numeric: tabular-nums; font-size: 14px; }
+.chip.next { border-color: var(--yellow); color: var(--yellow); background: var(--yellow-soft); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sent { display: flex; gap: 16px; }
+.sent video { width: 120px; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; background: #000; flex: none; border: 1px solid var(--line); }
+.sent .body { min-width: 0; flex: 1; }
+.caption { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; }
+.muted { color: var(--muted); }
+.list { display: flex; flex-direction: column; }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: none; }
+.item .thumb { width: 40px; height: 70px; object-fit: cover; border-radius: 7px; flex: none; display: block;
+  background: radial-gradient(120% 80% at 50% 30%, #2a2a2e, #0c0c0d 75%); border: 1px solid var(--line); }
+.sent .poster { position: relative; width: 120px; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; flex: none; cursor: pointer; border: 1px solid var(--line);
+  background: radial-gradient(120% 80% at 50% 30%, #2a2a2e, #0c0c0d 75%); }
+.sent .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sent .poster::after { content: "\25B6"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 22px; text-shadow: 0 0 12px rgba(0,0,0,.8); opacity: .85; }
+.sent .poster:hover::after { opacity: 1; color: var(--yellow); }
+.item .meta { flex: 1; min-width: 0; }
+.item .meta b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.item .meta span { color: var(--muted); font-size: 13px; }
+.badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.badge.queued { border-color: rgba(255,179,212,.4); background: var(--pink-soft); color: var(--pink); }
+.badge.sent { border-color: rgba(57,255,136,.35); background: var(--neon-soft); color: var(--neon); }
+a.badge { text-decoration: none; cursor: pointer; }
+a.badge:hover { box-shadow: 0 0 0 2px rgba(57,255,136,.35); }
+.badge.failed { border-color: rgba(255,241,166,.4); background: var(--yellow-soft); color: var(--yellow); }
+.item .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 640px) { .item { flex-wrap: wrap; } .item .acts { width: 100%; justify-content: flex-start; padding-left: 52px; } .sent video, .sent .poster { width: 90px; } }
+form label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 16px 0 6px; font-weight: 600; }
+input[type=text], input[type=password], input[type=number], input[type=time], textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+input:focus, textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+textarea { min-height: 64px; resize: vertical; }
+.inline { display: flex; gap: 8px; align-items: center; }
+.inline > * { flex: 1; }
+.inline > button { flex: none; }
+.check { display: flex; align-items: center; gap: 9px; margin: 10px 0 0; font-size: 14px; color: var(--ink); }
+.check input { width: 16px; height: 16px; accent-color: var(--pink); }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.log { font-size: 13px; color: var(--muted); max-height: 240px; overflow: auto; }
+.log div { padding: 4px 0; border-top: 1px solid rgba(42,42,46,.6); }
+.log div:first-child { border-top: 0; }
+.log time { font-variant-numeric: tabular-nums; margin-right: 10px; color: #6e6c73; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .2s; pointer-events: none; z-index: 20;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--ink); padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100% - 32px); box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+#toast.show { opacity: 1; transform: translateX(-50%); }
+#toast.err { border-color: #ff8f8f; color: #ffc4c4; }
+.section { margin-top: 16px; }
+.folder { display: grid; grid-template-columns: auto 1fr minmax(160px, 240px) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.folder:first-child { border-top: none; }
+.folder.off .fmeta { opacity: .5; }
+.fmeta { min-width: 0; }
+.fmeta b { display: block; }
+.fmeta span { color: var(--muted); font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fmeta .missing { color: var(--yellow); }
+.folder .acts { display: flex; gap: 6px; }
+.switch { position: relative; width: 40px; height: 23px; flex: none; }
+.switch input { opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; position: absolute; z-index: 1; }
+.switch i { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: .15s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: .15s; }
+.switch input:checked + i { background: var(--neon); box-shadow: 0 0 10px rgba(57,255,136,.35); }
+.switch input:checked + i::after { transform: translateX(17px); background: #0c0c0d; }
+.switch input:focus-visible + i { outline: 2px solid var(--pink); outline-offset: 2px; }
+.add-folder { margin-top: 12px; }
+.item.off { opacity: .5; }
+.tt-form { display: grid; gap: 10px; grid-template-columns: 1fr 1fr auto; align-items: end; margin-top: 12px; }
+.tt-form label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+@media (max-width: 720px) { .tt-form { grid-template-columns: 1fr; } }
+.code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; word-break: break-all; }
+.methods { display: grid; gap: 8px; margin-top: 12px; }
+.method { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; cursor: pointer; background: var(--panel2); }
+.method:has(input:checked) { border-color: var(--pink); background: var(--pink-soft); }
+.method input { margin-top: 3px; accent-color: var(--pink); }
+.method b { display: block; }
+.method span { color: var(--muted); font-size: 13px; }
+.err { color: var(--yellow); font-size: 13px; margin-top: 6px; }
+.badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.sent .badges { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+.accts { display: flex; flex-direction: column; margin-top: 4px; }
+.acct { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.acct:first-child { border-top: 0; }
+.acct .pill { flex: none; }
+.acct .muted { font-size: 13px; }
+.acct .acts { margin-left: auto; display: flex; gap: 6px; }
+.to-accts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.to-accts label { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); cursor: pointer; }
+.to-accts input { accent-color: var(--pink); margin: 0; }
+select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.ins-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.ins-head h2 { margin: 0 8px 0 0; }
+.chip.pick { cursor: pointer; font: inherit; font-size: 13px; color: var(--muted); }
+.chip.pick.on { border-color: var(--pink); color: var(--pink); background: var(--pink-soft); }
+.ins-head .refresh { margin-left: auto; }
+.stats.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 640px) { .stats.four { grid-template-columns: repeat(2, 1fr); } }
+.ins-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 16px; }
+.ins-grid.one { grid-template-columns: 1fr !important; }
+@media (min-width: 860px) { .ins-grid { grid-template-columns: 1.4fr 1fr 1fr; } .ins-grid.two-col { grid-template-columns: 1fr 1.4fr; } }
+.ins-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.ins-box h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.ins-box .hint { margin-top: 8px; }
+.hours { position: relative; margin-top: 4px; }
+.hours svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hours .bar { fill: var(--pink); pointer-events: none; }
+.hours .bar.empty { fill: var(--line); }
+.hours .hit { fill: transparent; cursor: default; }
+.hours .hit:hover + .bar, .hours .bar.hot { fill: var(--yellow); }
+.hours .base { stroke: var(--line); stroke-width: 1; }
+.hours .typ { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
+.hours text { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; z-index: 3; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 9px; font-size: 12.5px; white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.tip b { color: var(--ink); }
+.rank { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; align-items: center; font-size: 13.5px; }
+.rank .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank .val { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }
+.rank .track { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 7px; }
+.rank .track i { display: block; height: 100%; border-radius: 2px; background: var(--pink); }
+.top-post { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.top-post:first-child { border-top: 0; }
+.top-post .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); text-decoration: none; }
+.top-post a.t:hover { color: var(--pink); }
+.top-post .v { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.top-post .t small { display: block; color: var(--muted); font-size: 12px; }
+.songpart { padding: 12px 0 4px; border-top: 1px solid var(--line); }
+.songpart:first-of-type { border-top: 0; padding-top: 2px; }
+.songpart .sp-head { display: flex; align-items: baseline; gap: 10px; font-size: 14px; margin-bottom: 8px; }
+.songpart .sp-head b { font-weight: 600; }
+.songpart .sp-head span { color: var(--muted); font-size: 12.5px; }
+.heat { position: relative; }
+.heat svg { width: 100%; height: auto; display: block; overflow: visible; }
+.heat .bg { fill: var(--line); }
+.heat .seg { fill: var(--pink); pointer-events: none; }
+.heat .seg.top { fill: var(--yellow); }
+.heat .loop { stroke: var(--muted); stroke-width: 1; fill: none; }
+.heat text { fill: var(--muted); font-size: 10.5px; }
+.heat .cursor { stroke: var(--ink); stroke-width: 1; pointer-events: none; }
+.heat .tip { white-space: normal; width: max-content; max-width: 260px; transform: translate(-50%, 6px); }
+.parts-list { margin-top: 10px; }
+.parts-list .name small { color: var(--muted); margin-left: 6px; }
+.steps { margin: 10px 0 0; padding-left: 20px; }
+.steps li { margin: 6px 0; }
+.foot { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.foot img { height: 24px; width: auto; }
+.foot .love { color: var(--pink); }
+@media (max-width: 720px) {
+  header { padding: 12px 16px; } .wrap { padding: 16px 16px 40px; }
+  .brand h1 { font-size: 20px; } .brand .jch { display: none; }
+  header { flex-wrap: wrap; } .tabs { order: 3; margin: 0; } .brand .mark { display: none; }
+  .folder { grid-template-columns: auto 1fr; }
+  .folder > input, .folder .acts { grid-column: 1 / -1; }
+  .add-folder { flex-wrap: wrap; } .add-folder > input { flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="mark" src="/assets/icon.png" alt="">
+    <h1><span class="j">JAZZ'S</span> Snip <span class="p">Poster</span></h1>
+    <img class="jch" src="/assets/jch-logo.png" alt="Jazz Calls Home logo">
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="main" aria-selected="true">Poster</button>
+    <button role="tab" data-tab="insights" aria-selected="false">Insights</button>
+  </nav>
+  <div class="head-right">
+    <span id="status" class="pill warn">Loading</span>
+    <button id="pauseBtn" class="small">Pause</button>
+  </div>
+</header>
+<div class="wrap">
+ <div id="viewMain">
+
+  <div class="card hero">
+    <div>
+      <h2 style="margin:0">Post now</h2>
+      <p id="nowHint">Sends the newest video you haven't posted yet.</p>
+    </div>
+    <button id="postNow" class="primary big">Post newest now</button>
+    <div class="stats" style="width:100%">
+      <div class="stat"><b id="sentToday">0</b><span>posted today</span></div>
+      <div class="stat"><b id="queued">0</b><span>waiting in queue</span></div>
+      <div class="stat"><b id="nextSlot">—</b><span>next random slot</span></div>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h2>TikTok connection</h2>
+    <div id="tiktok"></div>
+  </div>
+
+  <div class="card section">
+    <h2>Phone notifications</h2>
+    <div id="phone"></div>
+  </div>
+
+  <div class="card section">
+    <h2>Folders to post from</h2>
+    <div id="folders" class="list"></div>
+    <div class="inline add-folder">
+      <input type="text" id="newFolder" placeholder="Paste a folder path, or choose one">
+      <button id="addFolder">Add</button>
+      <button id="pickFolder" class="primary">Choose folder…</button>
+    </div>
+    <p class="hint">Only folders that are on get posted from. Each folder can have its own hashtag pool; leave blank to use the default pool. With more than one TikTok account linked, tick the accounts each folder sends to.</p>
+  </div>
+
+  <div class="grid two section">
+    <div class="card">
+      <h2>Last handed to you</h2>
+      <div id="lastSent" class="muted">Nothing posted yet today.</div>
+    </div>
+    <div class="card">
+      <h2>Today's random times</h2>
+      <div id="slots" class="chips"></div>
+      <p class="hint" id="slotHint"></p>
+      <div class="row-actions"><button class="small" id="reshuffle">Pick new random times</button></div>
+    </div>
+  </div>
+
+  <div class="grid two section">
+    <div class="card">
+      <div class="inline" style="margin-bottom:8px"><h2 style="margin:0">Videos</h2><button class="small" id="rescan" style="flex:none">Rescan folder</button></div>
+      <div id="videos" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <form id="settings">
+        <label for="max_per_day">Posts per day (max 10, across all folders)</label>
+        <input type="number" id="max_per_day" name="max_per_day" min="1" max="10">
+        <div class="inline">
+          <div><label for="window_start">Post between</label><input type="time" id="window_start" name="window_start"></div>
+          <div><label for="window_end">and</label><input type="time" id="window_end" name="window_end"></div>
+        </div>
+        <label for="min_gap_minutes">At least this many minutes apart</label>
+        <input type="number" id="min_gap_minutes" name="min_gap_minutes" min="5" max="240">
+        <label for="hashtags">Hashtag pool</label>
+        <textarea id="hashtags" name="hashtags" placeholder="#lyrics #music #synthwave #cyberpunk #fyp"></textarea>
+        <div class="inline" style="align-items:center;margin-top:8px"><span class="muted" style="flex:none;font-size:13.5px">Hashtags per post</span>
+          <input type="number" id="tags_per_post" name="tags_per_post" min="1" max="10" style="flex:none;width:80px"></div>
+        <div class="hint" id="poolHint"></div>
+        <label for="caption_template">Caption template</label>
+        <textarea id="caption_template" name="caption_template"></textarea>
+        <div class="hint">Use {lyric} (a random line from the song's lyrics), {title} (song name), {artist}, {style} (e.g. raw led), {hashtags}, {folder}, {filename}, {date}. Each line here is a line in the caption.</div>
+        <div class="hint" id="lyricsHint"></div>
+        <div class="hint" id="captionPreview" style="white-space:pre-line"></div>
+        <label for="artist">Artist</label>
+        <input type="text" id="artist" name="artist" placeholder="Jazz Calls Home">
+        <label for="title_drop">Remove from titles</label>
+        <input type="text" id="title_drop" name="title_drop" placeholder="NK Master, Final Mix">
+        <div class="hint">Comma-separated. Version tags like v1 are removed automatically.</div>
+        <label>When it's time to post</label>
+        <div class="check"><input type="checkbox" id="notify" name="notify"><span>Show a Mac notification</span></div>
+        <div class="check"><input type="checkbox" id="reveal_in_finder" name="reveal_in_finder"><span>Highlight the video in Finder</span></div>
+        <div class="check"><input type="checkbox" id="open_tiktok" name="open_tiktok"><span>Open TikTok's upload page</span></div>
+        <div class="check"><input type="checkbox" id="include_existing" name="include_existing"><span>Queue videos already in a newly added folder</span></div>
+        <div class="check"><input type="checkbox" id="move_posted" name="move_posted"><span>Move clips into a "Posted" folder once they're posted</span></div>
+        <div class="check"><input type="checkbox" id="spread_songs" name="spread_songs"><span>Don't post the same song twice in a row on an account</span></div>
+        <div class="check"><input type="checkbox" id="balance_accounts" name="balance_accounts"><span>Share each day's posts evenly between TikTok accounts</span></div>
+        <div class="check"><input type="checkbox" id="share_between_macs" name="share_between_macs"><span>Share with my other Macs (which clip became which post, and its song part)</span></div>
+        <div class="hint" id="shareHint"></div>
+        <div class="hint">When other songs are queued, a song posted recently on that account waits its turn.</div>
+        <label>Learning from your stats</label>
+        <div class="check"><input type="checkbox" id="smart_times" name="smart_times"><span>Lean random times toward your best hours</span></div>
+        <div class="check"><input type="checkbox" id="favor_styles" name="favor_styles"><span>Pick styles that do well more often</span></div>
+        <div class="check"><input type="checkbox" id="favor_hashtags" name="favor_hashtags"><span>Pick hashtags that get more views more often</span></div>
+        <div class="hint">All of these stay random and inside your limits. They start once about 10 posts are at least 2 days old.</div>
+        <div class="row-actions"><button type="submit" class="primary">Save settings</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h2>Activity</h2>
+    <div id="log" class="log"></div>
+  </div>
+ </div>
+
+ <div id="viewInsights" hidden>
+  <div class="card" id="insightsCard">
+    <div class="ins-head"><h2>Insights</h2><span id="insPick" class="chips"></span>
+      <button class="small refresh" id="refreshStats">Refresh stats</button></div>
+    <div id="insights"></div>
+  </div>
+ </div>
+  <div class="foot"><span>Made with <span class="love">&hearts;</span> by Jazz Calls Home + Claude</span><img src="/assets/jch-logo.png" alt=""></div>
+</div>
+<div id="toast"></div>
+
+<script>
+let S = null, formDirty = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// in the Mac app, thumbnails come from snipthumb:// (made once and cached by the app); a browser shows a plain tile
+const nativeThumbs = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.snip);
+const thumb = (v, cls) => nativeThumbs
+  ? `<img class="${cls}" loading="lazy" alt="" src="snipthumb://t/?p=${encodeURIComponent(v.path)}" onerror="this.removeAttribute('src')">`
+  : `<span class="${cls}"></span>`;
+// only touch the page when something changed: rebuilding images and players every refresh is what ate memory
+const setHTML = (el, html) => { if (el._html !== html) { el.innerHTML = html; el._html = html; } };
+const fmtTime = iso => new Date(iso).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const hm = t => { const [h, m] = String(t).split(':').map(Number); const d = new Date(); d.setHours(h, m || 0, 0, 0); return fmtTime(d); };
+const windowOver = s => { const [h, m] = String(s.window_end).split(':').map(Number); const n = new Date(); return n.getHours() * 60 + n.getMinutes() >= h * 60 + (m || 0); };
+const fmtWhen = iso => {
+  const d = new Date(iso), t = new Date();
+  const same = d.toDateString() === t.toDateString();
+  return same ? 'Today ' + fmtTime(iso) : d.toLocaleDateString([], {month: 'short', day: 'numeric'}) + ', ' + fmtTime(iso);
+};
+
+function toast(msg, err) {
+  const t = $('toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 3200);
+}
+
+async function post(path, body) {
+  const r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Snip-Poster': '1'}, body: JSON.stringify(body || {})});
+  const j = await r.json().catch(() => ({error: 'Request failed'}));
+  if (!r.ok || j.error) { toast(j.error || 'Something went wrong', true); return null; }
+  if (j.message) toast(j.message);
+  S = j.state; render();
+  return j;
+}
+
+async function refresh() {
+  try { S = await (await fetch('/api/state')).json(); render(); }
+  catch { $('status').className = 'pill warn'; $('status').textContent = 'App not running'; }
+}
+
+const STATUS_LABEL = {queued: 'Queued', sent: 'Sent to you', skipped: 'Skipped', ignored: 'Already there'};
+const UPLOAD_LABEL = {uploading: 'Uploading…', processing: 'Processing at TikTok', in_drafts: 'In TikTok drafts',
+  held: 'Waiting for drafts room', posted: 'Posted on TikTok', failed: 'Upload failed'};
+const CONFIRMED_BY = {tiktok: 'TikTok confirmed it was published', profile: 'Found on your TikTok profile', you: 'You marked it as posted'};
+// each clip has one copy per account it went to (v.targets); helpers look across them
+const has = (v, ...states) => (v.targets || []).some(t => states.includes(t.state));
+const allPosted = v => v.targets && v.targets.length && v.targets.every(t => t.state === 'posted');
+const onMac = v => v.status === 'sent' && has(v, 'on_mac', 'failed');
+const canMark = v => v.status === 'sent' && !v.waiting && has(v, 'on_mac', 'in_drafts', 'held', 'failed');
+const manyAccounts = () => S.tiktok.accounts.length > 1;
+let editKeys = false, addingAcct = false, showPosted = false;
+
+function targetBadge(v, t) {
+  const who = manyAccounts() || v.targets.length > 1 ? esc(t.name) + ': ' : '';
+  if (t.state === 'posted') {
+    const tip = esc((CONFIRMED_BY[t.confirmed_by] || 'Confirmed') + (v.moved ? ' · moved to Posted' : ''));
+    return t.post_url ? `<a class="badge sent" href="${esc(t.post_url)}" title="${tip}: open on TikTok">${who}Posted ✓</a>`
+                      : `<span class="badge sent" title="${tip}">${who}Posted ✓</span>`;
+  }
+  if (t.state === 'on_mac') return `<span class="badge failed" title="${esc(t.error || 'Handed to you for posting. It shows as posted once it appears on the TikTok profile, or when you press Mark posted.')}">${who}Sent · not confirmed</span>`;
+  return `<span class="badge ${t.state === 'failed' ? 'failed' : 'queued'}" title="${esc(t.error || '')}">${who}${UPLOAD_LABEL[t.state] || t.state}</span>`;
+}
+
+function badgeFor(v) {
+  if (v.status === 'sent' && v.waiting) return '<span class="badge queued" title="Opens for posting when you\'re back at the Mac">Waiting for you</span>';
+  if (v.status === 'sent' && v.targets.length) return '<span class="badges">' + v.targets.map(t => targetBadge(v, t)).join('') + '</span>';
+  if (v.status === 'skipped' && v.repost_of) return `<span class="badge skipped" title="The same video is already on ${esc(v.repost_of)}. TikTok shows repeats to very few people. Press Queue to post it anyway.">Already on ${esc(v.repost_of)}</span>`;
+  return `<span class="badge ${v.status}">${STATUS_LABEL[v.status] || v.status}</span>`;
+}
+
+function renderTikTok() {
+  const t = S.tiktok, el = $('tiktok');
+  if (el.contains(document.activeElement) && (document.activeElement.tagName === 'SELECT' || (document.activeElement.tagName === 'INPUT' && document.activeElement.type !== 'radio'))) return;
+  const keysForm = `
+    <div class="tt-form">
+      <div><label for="ttKey">Client key</label><input type="text" id="ttKey" value="${esc(t.client_key)}" autocomplete="off" spellcheck="false"></div>
+      <div><label for="ttSecret">Client secret</label><input type="password" id="ttSecret" placeholder="${t.configured ? 'Saved (leave blank to keep)' : ''}" autocomplete="off"></div>
+      <button class="primary" data-tt="save">Save keys</button>
+    </div>
+    <p class="hint">Redirect URI to register in your TikTok app: <span class="code">${esc(t.redirect_uri)}</span>
+      <button class="small" data-tt="copy-uri">Copy</button>. The secret is stored only on this Mac.</p>`;
+  if (!t.configured || editKeys) {
+    setHTML(el, `<p style="margin:0">Connect your own TikTok developer app and videos upload straight to your TikTok drafts.
+      Follow <b>SETUP-TIKTOK.md</b> in the Snips Poster folder on your Desktop, then paste your app's keys here.</p>${keysForm}
+      ${t.configured ? '<div class="row-actions"><button class="small" data-tt="cancel">Cancel</button></div>' : ''}`);
+  } else if (!t.accounts.length) {
+    setHTML(el, `<p style="margin:0">App keys saved. Connect the TikTok account you want to post to.</p>
+      <div class="row-actions"><button class="primary" data-tt="connect">Connect TikTok account</button>
+      <button class="small" data-tt="edit">Change keys</button></div>`);
+  } else {
+    const drafts = S.settings.post_method === 'drafts', many = t.accounts.length > 1;
+    const rows = t.accounts.map(a => `
+      <div class="acct">
+        <span class="pill ${a.connected ? 'ok' : 'warn'}">${esc(a.name)}</span>
+        ${a.connected ? `<span class="muted">${a.drafts_pending} of ${S.drafts_per_day} drafts in use (24 h)</span>` : '<span class="err" style="margin:0">Sign-in expired</span>'}
+        ${many && a.id === t.mac_account ? '<span class="muted" title="The account you\'re signed into on tiktok.com on this Mac">· posts from this Mac</span>' : ''}
+        ${a.connected && !a.can_list ? '<span class="err" style="margin:0" title="Needed to confirm clips you post from this Mac">Can\'t see posts yet</span>' : ''}
+        <span class="acts">
+          ${!a.connected || !a.can_list ? '<button class="small primary" data-tt="connect" title="Sign in to this account on tiktok.com first">Reconnect</button>' : ''}
+          <button class="small" data-tt="disconnect" data-acct="${esc(a.id)}" data-name="${esc(a.name)}">Remove</button>
+        </span>
+      </div>`).join('');
+    const macPick = many ? `<label for="macAccount" style="display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 6px;font-weight:600">Signed in on this Mac's browser</label>
+      <select id="macAccount">${t.accounts.map(a => `<option value="${esc(a.id)}" ${a.id === t.mac_account ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
+      <p class="hint">Clips posted with TikTok's uploader on this Mac count for this account, and it gets them when its drafts are full.</p>` : '';
+    setHTML(el, `<div class="accts">${rows}</div>
+      <div class="row-actions"><button class="small" data-tt="add">+ Add another account</button></div>
+      <p class="hint" ${addingAcct ? '' : 'hidden'}>First sign in to the other account on tiktok.com in your web browser (TikTok's sign-in page uses whoever is signed in there),
+        and make sure it's a <b>target user</b> of your developer app's sandbox. Then <button class="small primary" data-tt="connect">Continue to TikTok</button></p>
+      ${macPick}
+      <div class="methods">
+        <label class="method"><input type="radio" name="method" value="drafts" ${drafts ? 'checked' : ''}>
+          <div><b>Send to TikTok drafts</b><span>Uploads automatically${many ? ' to the accounts each folder is set to' : ''}. You get a TikTok notification on your phone: tap it, paste the caption, post. TikTok flags more than 5 unposted drafts per account in 24 hours as spam, so Snip Poster keeps it to ${S.drafts_per_day}; after that, ${many ? 'the Mac account\'s posts switch to the uploader on this Mac and other accounts wait for room' : 'posts switch to the uploader on this Mac'}.</span></div></label>
+        <label class="method"><input type="radio" name="method" value="handoff" ${drafts ? '' : 'checked'}>
+          <div><b>Open the uploader on this Mac</b><span>Copies the caption, shows the file in Finder and opens TikTok's upload page.</span></div></label>
+      </div>
+      <div class="row-actions"><button class="small" data-tt="edit">Change keys</button></div>`);
+  }
+}
+
+function renderPhone() {
+  const s = S.settings;
+  setHTML($('phone'), !s.phone_notify ? `
+    <p style="margin:0">Get each caption on your phone when a clip lands in TikTok drafts, so you can copy and paste it anywhere, not just near the Mac.
+      Uses <b>ntfy</b>, a free app with no account needed.</p>
+    <div class="row-actions"><button class="primary small" data-phone="on">Set up phone notifications</button></div>` : `
+    <ol class="steps">
+      <li>Install <b>ntfy</b> from the App Store on your phone and allow its notifications.</li>
+      <li>In ntfy, tap <b>+</b> and subscribe to <span class="code">${esc(s.ntfy_topic)}</span>
+        <button class="small" data-phone="copy">Copy</button>${s.ntfy_server !== 'https://ntfy.sh' ? ` on server <span class="code">${esc(s.ntfy_server)}</span>` : ''}.</li>
+      <li>Send a test. Tap it in ntfy to see the caption, then copy it.</li>
+    </ol>
+    <div class="row-actions"><button class="primary small" data-phone="test">Send a test</button>
+      <button class="small" data-phone="off">Turn off</button><button class="small" data-phone="new">New topic name</button></div>
+    <p class="hint">The topic name is random so nobody will guess it; anyone who has it could read these captions. Messages go through ntfy.sh.
+      ${s.share_between_macs ? ' Every Mac with Snip Poster uses this same topic (shared through iCloud), so one subscription gets them all.' : ''}</p>`);
+}
+
+function render() {
+  const s = S.settings;
+  renderPhone();
+  renderTikTok();
+  const st = $('status');
+  if (!S.folder_ok) { st.className = 'pill warn'; st.textContent = 'Choose a folder'; }
+  else if (s.paused) { st.className = 'pill warn'; st.textContent = 'Paused'; }
+  else { st.className = 'pill ok'; st.textContent = 'Watching'; }
+  $('pauseBtn').textContent = s.paused ? 'Resume' : 'Pause';
+
+  const cap = Math.min(s.max_per_day, S.hard_cap);
+  $('sentToday').textContent = S.sent_today + ' / ' + cap;
+  $('queued').textContent = S.queued;
+  $('nextSlot').textContent = S.upcoming.length ? fmtTime(S.upcoming[0]) : '—';
+
+  if (!$('folders').contains(document.activeElement)) {
+    $('folders').innerHTML = S.folders.length ? S.folders.map(f => `
+      <div class="folder${f.enabled ? '' : ' off'}">
+        <label class="switch" title="${f.enabled ? 'On: posting from this folder' : 'Off: not posting from this folder'}">
+          <input type="checkbox" data-folder-toggle="${esc(f.path)}" ${f.enabled ? 'checked' : ''} aria-label="Post from ${esc(f.name)}"><i></i></label>
+        <div class="fmeta"><b>${esc(f.name)}</b>
+          <span title="${esc(f.path)}">${esc(f.path)}</span>
+          <span class="${f.exists ? '' : 'missing'}">${f.exists ? `${f.queued} queued · ${f.total} videos` : 'Folder not found'}</span>
+          ${manyAccounts() ? `<div class="to-accts">Send to:${S.tiktok.accounts.map(a => `
+            <label><input type="checkbox" data-folder-acct="${esc(f.path)}" value="${esc(a.id)}" ${f.accounts.includes(a.id) ? 'checked' : ''}>${esc(a.name)}</label>`).join('')}
+            ${f.accounts.length ? '' : '<span class="err" style="margin:0">none: posted from this Mac</span>'}</div>` : ''}</div>
+        <input type="text" data-folder-tags="${esc(f.path)}" value="${esc(f.hashtags || '')}" placeholder="Hashtag pool (blank: default pool)" aria-label="Hashtag pool for ${esc(f.name)}" title="This folder's own hashtag pool. Leave blank to use the default pool in Settings.">
+        <div class="acts">
+          <button class="small" data-folder-now="${esc(f.path)}" ${!f.unsent || S.allowance_left <= 0 ? 'disabled' : ''}>Post newest</button>
+          <button class="small" data-folder-remove="${esc(f.path)}">Remove</button>
+        </div>
+      </div>`).join('')
+      : '<p class="muted" style="margin:0">No folders yet. Choose the folder Lyric Snips Pro saves videos to.</p>';
+  }
+
+  const newest = S.videos.find(v => v.enabled && ['queued', 'ignored', 'skipped'].includes(v.status));
+  $('postNow').disabled = !newest || S.allowance_left <= 0;
+  $('postNow').textContent = S.uses_drafts ? 'Send newest to TikTok' : 'Post newest now';
+  $('nowHint').innerHTML = (S.allowance_left <= 0 ? 'Daily limit reached. More tomorrow.'
+    : newest ? 'Next up: <b>' + esc(newest.title || newest.name) + '</b>' : 'No unposted videos in the folder yet.')
+    + (S.waiting ? `<br><b>${S.waiting} post${S.waiting > 1 ? 's' : ''} waiting for you</b>: they open one at a time while you're at the Mac.` : '');
+
+  setHTML($('slots'), S.upcoming.length
+    ? S.upcoming.map((x, i) => '<span class="chip' + (i ? '' : ' next') + '">' + fmtTime(x) + '</span>').join('')
+    : '<span class="muted">' + (windowOver(s)
+        ? `Today's posting window (${hm(s.window_start)}–${hm(s.window_end)}) is over. Tomorrow's random times appear after midnight.`
+        : 'No more slots today.') + '</span>');
+  $('slotHint').textContent = s.paused ? 'Paused: slots pass without posting.'
+    : (S.smart_plan ? 'Picked with a lean toward your best hours. ' : '')
+      + (!S.queued ? 'Slots with nothing in the queue are skipped.'
+         : (s.favor_styles ? 'Each slot sends a queued video, favoring styles that do well' : 'Each slot sends the oldest queued video')
+           + (s.spread_songs ? ', mixing up songs.' : '.'));
+
+  const today = new Date().toDateString();
+  const last = S.videos.filter(v => v.status === 'sent' && new Date(v.sent_at).toDateString() === today)
+    .sort((a, b) => b.sent_at.localeCompare(a.sent_at))[0];
+  setHTML($('lastSent'), last ? `
+    <div class="sent">
+      <div class="poster" data-play="${last.id}" title="Play">${thumb(last, 'pimg')}</div>
+      <div class="body">
+        <b>${esc(last.title || last.name)}</b>
+        <div class="muted" style="font-size:13px">${last.sent_how === 'now' ? 'Post now' : 'Scheduled'} · ${fmtTime(last.sent_at)}</div>
+        ${last.targets.length ? `<div style="margin-top:6px">${badgeFor(last)}</div>` : ''}
+        ${last.targets.filter(t => t.error && t.state !== 'posted').map(t => `<div class="err">${last.targets.length > 1 ? esc(t.name) + ': ' : ''}${esc(t.error)}</div>`).join('')}
+        <div class="caption">${esc(last.caption)}</div>
+        ${has(last, 'in_drafts') ? '<p class="hint">Open TikTok on your phone, tap the inbox notification, paste this caption and post.</p>' : ''}
+        ${last.waiting ? '<p class="hint">You were away, so this is waiting. It opens for posting when you\'re back, or press Open now.</p>' : ''}
+        <div class="row-actions">
+          ${last.waiting ? `<button class="small primary" data-act="open" data-id="${last.id}">Open now</button>` : ''}
+          <button class="small${onMac(last) && !last.waiting ? ' primary' : ''}" data-act="copy" data-id="${last.id}">Copy caption</button>
+          ${onMac(last) ? `
+            <button class="small" data-act="open-tiktok">Open TikTok upload</button>
+            <button class="small" data-act="reveal" data-id="${last.id}">Show in Finder</button>` : ''}
+          ${canMark(last) ? `<button class="small" data-act="mark-posted" data-id="${last.id}">Mark posted</button>` : ''}
+          ${!allPosted(last) ? `<button class="small" data-act="queue" data-id="${last.id}">Didn't post it</button>` : ''}
+        </div>
+      </div>
+    </div>` : '<span class="muted">Nothing posted yet today.</span>');
+
+  // fully posted clips drop off the list (the button at the bottom shows them again)
+  const postedCount = S.videos.filter(allPosted).length;
+  const listed = showPosted ? S.videos : S.videos.filter(v => !allPosted(v));
+  setHTML($('videos'), (listed.length ? listed.slice(0, 60).map(v => `
+    <div class="item${v.enabled ? '' : ' off'}">
+      ${thumb(v, 'thumb')}
+      <div class="meta"><b title="${esc(v.name)}">${esc(v.title || v.name)}</b>
+        <span>${esc(v.folder_name)} · ${v.status === 'sent' ? (allPosted(v) ? 'Posted ' : 'Sent ') + fmtWhen(v.sent_at) : 'Made ' + fmtWhen(v.created)}</span></div>
+      ${badgeFor(v)}
+      <div class="acts">
+        ${v.status !== 'sent' ? `<button class="small" data-act="post-now" data-id="${v.id}" ${S.allowance_left <= 0 ? 'disabled' : ''}>Post now</button>` : ''}
+        ${v.waiting ? `<button class="small primary" data-act="open" data-id="${v.id}">Open now</button>` : ''}
+        ${canMark(v) ? `<button class="small" data-act="mark-posted" data-id="${v.id}">Mark posted</button>` : ''}
+        ${v.status === 'queued' ? `<button class="small" data-act="skip" data-id="${v.id}">Skip</button>`
+          : `<button class="small" data-act="queue" data-id="${v.id}">Queue</button>`}
+      </div>
+    </div>`).join('')
+    : `<p class="muted">${!S.folder_ok ? 'Add a folder above to get started.' : postedCount ? 'Everything has been posted. New videos show up here.' : 'No videos in your folders yet.'}</p>`)
+    + (postedCount ? `<button class="small vtoggle" data-vtoggle="1">${showPosted ? 'Hide posted clips' : `Show ${postedCount} posted clip${postedCount > 1 ? 's' : ''}`}</button>` : ''));
+  const sample = S.videos[0];
+  $('captionPreview').textContent = sample ? 'Example: ' + sample.caption : '';
+  setHTML($('lyricsHint'), S.lyrics.length
+    ? 'Lyrics from Lyric Snips Pro: ' + S.lyrics.map(l => `${esc(l.name)} (${l.lines} lines)`).join(', ')
+      + '. Each clip gets its own line, and a song\'s recent posts don\'t repeat lines. Songs without lyrics use the title.'
+    : 'No lyrics found in Lyric Snips Pro yet: {lyric} uses the song title until a song has lyrics there.');
+  const pool = (s.hashtags.match(/#?[^\s#,]+/g) || []).length, k = s.tags_per_post;
+  $('poolHint').textContent = pool > k ? `Each post gets ${k} of these ${pool} at random${s.favor_hashtags ? ', leaning toward the ones that get more views' : ''}. A clip keeps the same pick until it's posted.`
+    : `With ${pool} hashtag${pool === 1 ? '' : 's'} and ${k} per post, every post gets all of them. Add more to rotate.`;
+
+  if (!formDirty) {
+    for (const [k, v] of Object.entries(s)) {
+      const el = $(k); if (!el) continue;
+      if (el.type === 'checkbox') el.checked = v; else el.value = v;
+    }
+  }
+
+  $('shareHint').textContent = !s.share_between_macs ? 'Off: posts made from another Mac\'s videos show up as unmatched.'
+    : !S.share.folder ? 'iCloud Drive isn\'t on for this Mac, so there\'s nowhere to share.'
+    : 'Through iCloud Drive → ' + S.share.folder.split('/').pop() + '. ' + (S.share.macs.length
+      ? 'Other Macs: ' + S.share.macs.map(m => m.name + ' (' + fmtWhen(new Date(m.updated * 1000).toISOString()) + ')').join(', ') + '.'
+      : 'No other Mac has shared yet: install this version there too.');
+  renderInsights();
+  setHTML($('log'), S.log.map(e => `<div><time>${fmtWhen(e.at)}</time>${esc(e.msg)}</div>`).join('') || '<div>No activity yet.</div>');
+}
+
+const fmtNum = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M'
+  : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+const hourLabel = h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+let insAcct = 'all';
+
+function hoursChart(hours) {
+  // one bar per hour of the day: height = how posts made then did vs. a typical post (1.0, dashed line)
+  const W = 480, H = 130, padB = 18, top = 6, slot = W / 24, bw = Math.max(4, slot - 4);
+  const max = Math.max(1.5, ...hours.map(h => h.score || 0));
+  const y = v => H - padB - (v / max) * (H - padB - top);
+  const best = hours.filter(h => h.n).sort((a, b) => b.score - a.score).slice(0, 3).map(h => h.hour);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="How posts do by hour of day">`;
+  hours.forEach((h, i) => {
+    const x = i * slot + (slot - bw) / 2;
+    if (h.n) {
+      const yy = y(h.score), r = Math.min(4, bw / 2, H - padB - yy);
+      const d = `M${x},${H - padB} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + bw - r} Q${x + bw},${yy} ${x + bw},${yy + r} V${H - padB} Z`;
+      svg += `<rect class="hit" x="${i * slot}" y="0" width="${slot}" height="${H - padB}" data-h="${i}"></rect>`;
+      svg += `<path class="bar${best.includes(h.hour) ? ' hot' : ''}" d="${d}"></path>`;
+    } else {
+      svg += `<rect class="hit" x="${i * slot}" y="0" width="${slot}" height="${H - padB}" data-h="${i}"></rect>`;
+      svg += `<rect class="bar empty" x="${x}" y="${H - padB - 2}" width="${bw}" height="2" rx="1"></rect>`;
+    }
+    if (i % 3 === 0) svg += `<text x="${i * slot + slot / 2}" y="${H - 4}" text-anchor="middle">${(i % 12 || 12) + (i < 12 ? 'a' : 'p')}</text>`;
+  });
+  svg += `<line class="base" x1="0" x2="${W}" y1="${H - padB}" y2="${H - padB}"></line>`;
+  svg += `<line class="typ" x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}"></line>`;
+  return svg + '</svg>';
+}
+
+function rankList(items, empty) {
+  if (!items.length) return `<p class="hint" style="margin:0">${empty}</p>`;
+  const max = Math.max(...items.map(x => x.score));
+  return '<div class="rank">' + items.map(x => `
+    <span class="name" title="${esc(x.key)}">${esc(x.key)}</span><span class="val">${x.score.toFixed(1)}× · ${x.n} post${x.n > 1 ? 's' : ''}</span>
+    <span class="track"><i style="width:${Math.round(100 * x.score / max)}%"></i></span>`).join('') + '</div>';
+}
+
+const fmtSec = t => { t = Math.round(t); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+
+function heatStrip(sp, i) {
+  // the song from start to end; each posted second is tinted by how its posts did (brighter = better),
+  // grey = never posted; the best part is yellow. Saved loops from Lyric Snips are marked underneath.
+  const W = 640, H = 22, L = Math.max(1, sp.length), x = t => (t / L) * W;
+  const best = sp.parts[0];
+  let svg = `<svg viewBox="0 -2 ${W} ${H + 30}" role="img" aria-label="${esc(sp.song)}: how each part of the song does">`;
+  svg += `<rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="4"></rect>`;
+  let s = 0;
+  while (s < sp.heat.length) {  // runs of seconds with the same score become one block
+    const v = sp.heat[s]; let e = s + 1;
+    while (e < sp.heat.length && sp.heat[e] === v) e++;
+    if (v !== null) {
+      const top = best && best.score > 1 && s >= Math.floor(best.start) && e <= Math.ceil(best.end) + 1;
+      const op = Math.min(1, Math.max(.18, (v - .5) / 1));
+      svg += `<rect class="seg${top ? ' top' : ''}" x="${x(s)}" y="0" width="${Math.max(1, x(e) - x(s))}" height="${H}" opacity="${op.toFixed(2)}"></rect>`;
+    }
+    s = e;
+  }
+  sp.loops.forEach(l => {
+    svg += `<path class="loop" d="M${x(l.start) + 1},${H + 4} v4 H${x(l.end) - 1} v-4"></path>`;
+    svg += `<text x="${(x(l.start) + x(l.end)) / 2}" y="${H + 20}" text-anchor="middle">${esc(l.name)}</text>`;
+  });
+  svg += `<text x="0" y="${H + 20}">0:00</text><text x="${W}" y="${H + 20}" text-anchor="end">${fmtSec(L)}</text>`;
+  svg += `<rect class="heat-hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"></rect>`;
+  return svg + '</svg>';
+}
+
+function songParts(I) {
+  if (!I.parts.length) return `<p class="hint" style="margin:0">Shows once posted clips are matched to the part of the song they use.</p>`;
+  return I.parts.map((sp, i) => `<div class="songpart">
+    <div class="sp-head"><b>${esc(sp.song)}</b><span>${sp.n} post${sp.n > 1 ? 's' : ''} with a known part</span></div>
+    <div class="heat" data-heat="${i}">${heatStrip(sp, i)}</div>
+    <div class="rank parts-list">${sp.parts.slice(0, 5).map(p => `
+      <span class="name" title="${esc(p.line)}">${esc(p.label)}${p.line ? `<small>“${esc(p.line)}”</small>` : ''}</span>
+      <span class="val">${p.score.toFixed(1)}× · ${p.n} post${p.n > 1 ? 's' : ''}</span>
+      <span class="track"><i style="width:${Math.round(100 * Math.min(2, p.score) / 2)}%"></i></span>`).join('')}</div>
+  </div>`).join('');
+}
+
+function renderInsights() {
+  const all = S.insights || {}, accts = S.tiktok.accounts.filter(a => all[a.id]);
+  if (insAcct !== 'all' && !all[insAcct]) insAcct = 'all';
+  setHTML($('insPick'), accts.length > 1 ? [['all', 'All accounts'], ...accts.map(a => [a.id, a.name])]
+    .map(([id, name]) => `<button class="chip pick${insAcct === id ? ' on' : ''}" data-ins="${esc(id)}">${esc(name)}</button>`).join('') : '');
+  const I = all[insAcct] || all.all;
+  if (!I || !I.posts) {
+    setHTML($('insights'), `<p class="muted" style="margin:0">${S.tiktok.accounts.some(a => a.can_list)
+      ? 'No stats yet. They load every few hours, or press Refresh stats.' : 'Connect a TikTok account to see how your posts do.'}</p>`);
+    return;
+  }
+  const note = I.enough ? '' : `<p class="hint">Patterns get reliable after about 10 posts that are at least 2 days old (${I.mature} so far). Until then times stay evenly random.</p>`;
+  setHTML($('insights'), `
+    <div class="stats four">
+      <div class="stat"><b>${fmtNum(I.views)}</b><span>views · ${I.posts} posts, 30 days</span></div>
+      <div class="stat"><b>${fmtNum(I.median_views)}</b><span>views on a typical post</span></div>
+      <div class="stat"><b>${fmtNum(I.likes)}</b><span>likes</span></div>
+      <div class="stat"><b>${fmtNum(I.shares)}</b><span>shares</span></div>
+    </div>
+    <div class="ins-grid">
+      <div class="ins-box"><h3>Best hours to post</h3>
+        <div class="hours" id="hoursChart">${hoursChart(I.hours)}</div>
+        <p class="hint">Bar height: views compared with a typical post (dashed line). Brightest: the top 3 hours. Hover for details.</p></div>
+      <div class="ins-box"><h3>Styles</h3>${rankList(I.styles, 'Shows once posted clips are matched to their files.')}</div>
+      <div class="ins-box"><h3>Songs</h3>${rankList(I.songs, 'Not enough posts yet.')}
+        ${I.posts > I.song_known ? `<p class="hint">${I.posts - I.song_known} of ${I.posts} posts aren't matched to a song yet: usually videos from another Mac that hasn't shared its clips (Settings → Share with my other Macs).</p>` : ''}</div>
+    </div>
+    <div class="ins-grid one"><div class="ins-box"><h3>Song parts</h3>${songParts(I)}
+      <p class="hint">Each part is scored against its own song's typical post, so a strong song doesn't flatter its parts. Brighter = did better; yellow = the best part; grey = not posted yet. Hover for the lyric. Song part known for ${I.part_known} of ${I.posts} posts.</p></div></div>
+    <div class="ins-grid two-col">
+      <div class="ins-box"><h3>Hashtags</h3>${rankList(I.hashtags, 'Shows once your posts have hashtags in their captions.')}</div>
+      <div class="ins-box"><h3>Top posts</h3>
+      ${I.top.map(p => `<div class="top-post">${p.url ? `<a class="t" href="${esc(p.url)}" title="${esc(p.title)}">` : `<span class="t">`}${esc(p.title || 'Untitled')}${p.song ? `<small>${esc(p.song)}${p.part ? ' · ' + esc(p.part) : ''}</small>` : ''}${p.url ? '</a>' : '</span>'}
+        <span class="v">${fmtNum(p.views)} views · ${fmtNum(p.likes)} likes${accts.length > 1 && insAcct === 'all' ? ' · ' + esc(p.acct) : ''}</span></div>`).join('')}
+      </div>
+    </div>${note}
+    <p class="hint">Updated ${I.updated ? fmtWhen(new Date(I.updated * 1000).toISOString()) : 'never'}. Posts under 2 days old count in totals but not in patterns.</p>`);
+}
+
+$('insights').addEventListener('mousemove', e => {
+  const hit = e.target.closest('.hit'), box = $('hoursChart');
+  let tip = box && box.querySelector('.tip');
+  if (!hit) { if (tip) tip.remove(); return; }
+  const I = S.insights[insAcct] || S.insights.all, h = I.hours[+hit.dataset.h];
+  if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip); }
+  tip.innerHTML = h.n ? `<b>${hourLabel(h.hour)}</b> · ${h.n} post${h.n > 1 ? 's' : ''}<br>${fmtNum(h.median_views)} views typical · ${h.score.toFixed(1)}× usual`
+                      : `<b>${hourLabel(h.hour)}</b> · no posts yet`;
+  const r = box.getBoundingClientRect(), hr = hit.getBoundingClientRect();
+  tip.style.left = Math.min(r.width - 80, Math.max(80, hr.left - r.left + hr.width / 2)) + 'px';
+  tip.style.top = '0px';
+});
+$('insights').addEventListener('mousemove', e => {
+  document.querySelectorAll('.heat .tip, .heat .cursor').forEach(n => { if (!e.target.closest('.heat') || n.closest('.heat') !== e.target.closest('.heat')) n.remove(); });
+  const box = e.target.closest('.heat'); if (!box) return;
+  const I = S.insights[insAcct] || S.insights.all, sp = I.parts[+box.dataset.heat]; if (!sp) return;
+  const r = box.getBoundingClientRect(), t = Math.max(0, Math.min(sp.length, (e.clientX - r.left) / r.width * sp.length));
+  const sec = Math.floor(t), v = sp.heat[sec];
+  const line = [...sp.lines].reverse().find(l => l[0] <= t + .3);
+  const part = sp.parts.find(p => p.start <= t && t <= p.end);
+  let tip = box.querySelector('.tip');
+  if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip); }
+  tip.innerHTML = `<b>${fmtSec(t)}</b>${part ? ' · ' + esc(part.label) : ''}${line ? `<br>“${esc(line[1])}”` : ''}<br>`
+    + (v === null ? 'Not posted yet' : `${v.toFixed(1)}× usual for this song${part ? ` · ${part.n} post${part.n > 1 ? 's' : ''}` : ''}`);
+  tip.style.left = Math.min(r.width - 120, Math.max(120, e.clientX - r.left)) + 'px';
+  tip.style.top = (box.querySelector('svg').getBoundingClientRect().height * 0.42) + 'px';  // just under the strip
+});
+$('insights').addEventListener('mouseleave', () => { const t = document.querySelector('#hoursChart .tip'); if (t) t.remove(); });
+$('insPick').addEventListener('click', e => { const b = e.target.closest('[data-ins]'); if (b) { insAcct = b.dataset.ins; render(); } });
+$('refreshStats').onclick = () => post('/api/stats/refresh').then(() => setTimeout(refresh, 4000));
+
+document.addEventListener('click', e => {
+  const poster = e.target.closest('[data-play]');
+  if (poster) {
+    const v = document.createElement('video');
+    Object.assign(v, {src: '/video/' + poster.dataset.play, controls: true, autoplay: true, playsInline: true});
+    v.style.cssText = 'width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;flex:none';
+    poster.replaceWith(v);  // stays until the card's content changes (a new post)
+    return;
+  }
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const {act, id} = b.dataset;
+  if (act === 'post-now') post('/api/post-now', {id});
+  else if (act === 'open-tiktok') post('/api/open-tiktok');
+  else post(`/api/video/${id}/${act}`);
+});
+$('videos').addEventListener('click', e => { if (e.target.closest('[data-vtoggle]')) { showPosted = !showPosted; render(); } });
+
+function showTab(tab) {
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  $('viewMain').hidden = tab !== 'main';
+  $('viewInsights').hidden = tab !== 'insights';
+  try { localStorage.setItem('snipTab', tab); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+try { if (localStorage.getItem('snipTab') === 'insights') showTab('insights'); } catch (e) {}
+
+$('postNow').onclick = () => post('/api/post-now');
+$('pauseBtn').onclick = () => post('/api/settings', {paused: !S.settings.paused});
+$('reshuffle').onclick = () => post('/api/reshuffle');
+$('rescan').onclick = () => post('/api/rescan');
+const nativeApp = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.snip;
+window.snipFolderPicked = path => { if (path) post('/api/folders/add', {path}); };
+$('pickFolder').onclick = () => {
+  if (nativeApp) nativeApp.postMessage({action: 'pickFolder'});
+  else { toast('Choose the folder in the dialog that just opened'); post('/api/folders/add'); }
+};
+$('addFolder').onclick = async () => {
+  const path = $('newFolder').value.trim();
+  if (!path) return toast('Paste a folder path first', true);
+  if (await post('/api/folders/add', {path})) $('newFolder').value = '';
+};
+$('newFolder').addEventListener('keydown', e => { if (e.key === 'Enter') $('addFolder').click(); });
+$('folders').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.folderToggle) post('/api/folders/update', {path: t.dataset.folderToggle, enabled: t.checked});
+  if (t.dataset.folderAcct) {
+    const boxes = [...$('folders').querySelectorAll('input[data-folder-acct]')].filter(x => x.dataset.folderAcct === t.dataset.folderAcct);
+    post('/api/folders/update', {path: t.dataset.folderAcct, accounts: boxes.filter(x => x.checked).map(x => x.value)}).then(() => t.blur());
+  }
+  if (t.dataset.folderTags !== undefined) post('/api/folders/update', {path: t.dataset.folderTags, hashtags: t.value}).then(() => t.blur());
+});
+$('folders').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.folderTags !== undefined) e.target.blur(); });
+$('folders').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.folderNow) post('/api/post-now', {folder: b.dataset.folderNow});
+  if (b.dataset.folderRemove && confirm('Stop posting from this folder? Your video files are not touched.'))
+    post('/api/folders/remove', {path: b.dataset.folderRemove});
+});
+$('settings').addEventListener('input', () => formDirty = true);
+$('settings').onsubmit = async e => {
+  e.preventDefault();
+  const body = {};
+  for (const el of e.target.elements) {
+    if (!el.name) continue;
+    body[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+  }
+  const r = await post('/api/settings', body);
+  if (r) { formDirty = false; render(); }
+};
+
+$('phone').addEventListener('click', e => {
+  const b = e.target.closest('[data-phone]'); if (!b) return;
+  const act = b.dataset.phone;
+  if (act === 'on') post('/api/settings', {phone_notify: true});
+  else if (act === 'off') post('/api/settings', {phone_notify: false});
+  else if (act === 'test') { b.disabled = true; post('/api/phone/test').finally(() => b.disabled = false); }
+  else if (act === 'new' && confirm('Make a new topic name? Your other Macs switch to it too. You will need to subscribe to the new one in ntfy.')) post('/api/phone/new-topic');
+  else if (act === 'copy') navigator.clipboard.writeText(S.settings.ntfy_topic).then(() => toast('Topic copied'));
+});
+
+$('tiktok').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-tt]'); if (!b) return;
+  const act = b.dataset.tt;
+  if (act === 'save') {
+    const r = await post('/api/tiktok/credentials', {client_key: $('ttKey').value, client_secret: $('ttSecret').value});
+    if (r) { editKeys = false; render(); }
+  } else if (act === 'connect') {
+    const r = await post('/api/tiktok/connect');
+    if (r && r.url) location.href = r.url;
+  } else if (act === 'add') { addingAcct = !addingAcct; render(); }
+  else if (act === 'disconnect') {
+    const last = S.tiktok.accounts.length === 1;
+    if (confirm(`Remove ${b.dataset.name} from Snip Poster?` + (last ? ' Snip Poster will go back to opening the uploader on this Mac.' : ' Its folders stop sending to it.')))
+      post('/api/tiktok/disconnect', {account: b.dataset.acct});
+  } else if (act === 'edit') { editKeys = true; render(); }
+  else if (act === 'cancel') { editKeys = false; render(); }
+  else if (act === 'copy-uri') { navigator.clipboard.writeText(S.tiktok.redirect_uri).then(() => toast('Redirect URI copied')); }
+});
+$('tiktok').addEventListener('change', e => {
+  if (e.target.name === 'method') post('/api/settings', {post_method: e.target.value});
+  if (e.target.id === 'macAccount') post('/api/settings', {mac_account: e.target.value}).then(() => e.target.blur());
+});
+
+const params = new URLSearchParams(location.search);
+if (params.get('tiktok') === 'added') setTimeout(() => toast(`Added ${params.get('name') || 'the account'}. Tick it on the folders it should post from.`), 300);
+if (params.get('tiktok') === 'connected') setTimeout(() => toast('TikTok connected. New videos will go to your TikTok drafts.'), 300);
+if (params.get('tiktok_error')) setTimeout(() => toast('TikTok: ' + params.get('tiktok_error'), true), 300);
+if (params.toString()) history.replaceState(null, '', '/');
+
+refresh();
+setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+</script>
+</body>
+</html>

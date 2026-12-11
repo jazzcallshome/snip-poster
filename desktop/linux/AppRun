@@ -1,0 +1,4 @@
+#!/bin/sh
+# Starts Jazz's Snip Poster from inside the AppImage. Its dashboard opens in your web browser.
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/lib/snipposter/SnipPoster" "$@"

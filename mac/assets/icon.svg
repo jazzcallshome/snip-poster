@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#3b2830"/>
+      <stop offset="0.55" stop-color="#17141a"/>
+      <stop offset="1" stop-color="#0c0c0d"/>
+    </radialGradient>
+    <linearGradient id="bladeA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3ef"/><stop offset="1" stop-color="#ffb3d4"/>
+    </linearGradient>
+    <linearGradient id="bladeB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd0e4"/><stop offset="1" stop-color="#ff9cc6"/>
+    </linearGradient>
+    <radialGradient id="sparkHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff1a6" stop-opacity=".55"/><stop offset="1" stop-color="#fff1a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#glow)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="3"/>
+
+  <!-- scissors: two halves rotated about the pivot -->
+  <g transform="rotate(-25 512 540)">
+    <path d="M512 250 C 538 340 552 450 550 540 L 474 540 C 476 450 490 340 512 250 Z" fill="url(#bladeB)"/>
+    <rect x="499" y="536" width="26" height="150" rx="12" fill="#ff9cc6"/>
+    <circle cx="512" cy="760" r="72" fill="none" stroke="#ff9cc6" stroke-width="32"/>
+  </g>
+  <g transform="rotate(25 512 540)">
+    <path d="M512 250 C 538 340 552 450 550 540 L 474 540 C 476 450 490 340 512 250 Z" fill="url(#bladeA)"/>
+    <rect x="499" y="536" width="26" height="150" rx="12" fill="#ffb3d4"/>
+    <circle cx="512" cy="760" r="72" fill="none" stroke="#ffb3d4" stroke-width="32"/>
+  </g>
+  <circle cx="512" cy="540" r="27" fill="#0c0c0d"/>
+  <circle cx="512" cy="540" r="15" fill="#fff1a6"/>
+
+  <!-- sparkles -->
+  <circle cx="712" cy="282" r="150" fill="url(#sparkHalo)"/>
+  <path transform="translate(607 177) scale(2.1)" fill="#fff1a6" d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z"/>
+  <path transform="translate(262 300) scale(0.82)" fill="#fff1a6" opacity=".9" d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z"/>
+  <path transform="translate(752 640) scale(0.5)" fill="#ffb3d4" opacity=".85" d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z"/>
+</svg>

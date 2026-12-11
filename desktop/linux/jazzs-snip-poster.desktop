@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Jazz's Snip Poster
+Comment=Posts your Lyric Snips Pro videos to TikTok at random times through the day
+Exec=SnipPoster
+Icon=jazzs-snip-poster
+Categories=AudioVideo;Video;Network;
+Terminal=false

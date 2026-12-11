@@ -1,0 +1,96 @@
+# Builds every installer and checks each one starts and serves its dashboard.
+# Pushing to main builds them (downloadable from the run); a tag like v1.2 also publishes a release.
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both Macs
+        run: |
+          mkdir out
+          ARCH=arm64 ./mac/build.sh && cp build/SnipPoster-Mac-Apple-Silicon.dmg out/
+          ARCH=x86_64 ./mac/build.sh && cp build/SnipPoster-Mac-Intel.dmg out/
+      - name: Try the Apple silicon engine
+        run: |
+          R="build/mac-arm64/Jazz's Snip Poster.app/Contents/Resources"
+          mkdir -p smoke
+          (cd "$R/engine" && SNIP_POSTER_DATA="$GITHUB_WORKSPACE/smoke/data" SNIP_POSTER_DRY_RUN=1 SNIP_POSTER_PORT=8790 \
+            ../python/bin/python3 -s -E -B app.py > "$GITHUB_WORKSPACE/smoke/log.txt" 2>&1 &)
+          for i in $(seq 1 40); do curl -sf -o smoke/page.html http://127.0.0.1:8790/ && break; sleep 0.5; done
+          test "$(wc -c < smoke/page.html)" -gt 10000 || { cat smoke/log.txt; exit 1; }
+          curl -sf -H "X-Snip-Poster: 1" http://127.0.0.1:8790/api/state | head -c 300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: out/*
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows, os: windows-latest }
+          - { name: linux, os: ubuntu-22.04 }   # older Linux base, so the AppImage runs on more systems
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: ./desktop/build.sh
+      - name: Try the packaged app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:SNIP_POSTER_SELFTEST = "$env:GITHUB_WORKSPACE\smoke\windows"
+          $p = Start-Process -FilePath "build\dist\SnipPoster\SnipPoster.exe" -Wait -PassThru
+          Get-Content "smoke\windows\result.json"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Try the packaged app (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          SNIP_POSTER_SELFTEST="$PWD/smoke/linux" ./build/out/SnipPoster-Linux.AppImage --appimage-extract-and-run \
+            || { cat smoke/linux/result.json; exit 1; }
+          cat smoke/linux/result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: build/out/SnipPoster-*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [mac, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '{mac,windows,linux}'
+          path: out
+          merge-multiple: true
+      - run: |
+          cp "docs/Snip Poster Setup Guide.pdf" out/SnipPoster-Setup-Guide.pdf
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
+              --title "Jazz's Snip Poster ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
